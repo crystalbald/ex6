@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>编曲</title>
+    <link rel="stylesheet" href="../css/bianqu.css" />
+    <!-- 引入jQuery CDN -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <a href="../index.html" title="主界面" target="_self"> <img class="picture1" src="../image/1.jpg"></a>
+    <a href="teach.html" title="教学" target="_blank"> <img class="picture2" src="../image/3.png"></a>
+    <a href="music.html" title="音乐" target="_blank"> <img class="picture3" src="../image/4.png"></a>
+    <a href="bianqu.html" title="编曲" target="_self"> <img class="picture4" src="../image/5.png"></a>
+    
+    <div class="shell">
+        <div class="shell-body">
+            <div class="buttom">
+                <div class="prev"><button>left</button></div>
+                <div class="next"><button>right</button></div>
+            </div>
+            <div class="shell_slider">
+                <div class="item">
+                    <div class="frame">
+                        <div class="box front">
+                            <h1>钢琴</h1>
+                            <span>-Professional music production web-</span>
+                        </div>
+                        <div class="box left"></div>
+                        <div class="box right"></div>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="frame">
+                        <div class="box front">
+                            <h1>鼓</h1>
+                            <span>-Professional music production web-</span>
+                        </div>
+                        <div class="box left"></div>
+                        <div class="box right"></div>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="frame">
+                        <div class="box front">
+                            <h1>吉他</h1>
+                            <span>-Professional music production web-</span>
+                        </div>
+                        <div class="box left"></div>
+                        <div class="box right"></div>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="frame">
+                        <div class="box front">
+                            <h1>筝</h1>
+                            <span>-Professional music production web-</span>
+                        </div>
+                        <div class="box left"></div>
+                        <div class="box right"></div>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="frame">
+                        <div class="box front">
+                            <h1>...</h1>
+                            <span>-Professional music production web-</span>
+                        </div>
+                        <div class="box left"></div>
+                        <div class="box right"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // jQuery入口函数，替代原生DOMContentLoaded
+        $(function() {
+            "use strict";
+            // 1. 批量赋值背景图片（精简for循环为each）
+            $('.item').each(function(i) {
+                const imgPath = `url(../image/simage/${(i+1).toString().padStart(2, '0')}.png)`;
+                $(this).find('.front, .left, .right').css('backgroundImage', imgPath);
+            });
+
+            // 2. 定义核心变量（精简DOM选择器）
+            const $shell = $('.shell'),
+                  $slider = $shell.find('.shell_slider'),
+                  $items = $shell.find('.item'),
+                  $prevBtn = $shell.find('.prev'),
+                  $nextBtn = $shell.find('.next');
+            let width, height, totalWidth, margin = 15,
+                currIndex = 0,
+                interval, intervalTime = 3000;
+
+            // 3. 初始化函数（精简逻辑）
+            function init() {
+                resize();
+                move(Math.floor($items.length / 2));
+                bindEvents();
+                timer();
+            }
+
+            // 4. 响应式尺寸调整（jQuery写法）
+            function resize() {
+                width = Math.max(window.innerWidth * .15, 275);
+                height = window.innerHeight * .4;
+                totalWidth = width * $items.length;
+
+                $slider.css('width', `${totalWidth}px`);
+                $items.css({
+                    'width': `${width - (margin * 2)}px`,
+                    'height': `${height}px`
+                });
+            }
+
+            // 5. 事件绑定（精简原生addEventListener）
+            function bindEvents() {
+                $(window).on('resize', resize);
+                $prevBtn.on('click', () => { prev(); });
+                $nextBtn.on('click', () => { next(); });
+            }
+
+            // 6. 核心移动/旋转逻辑（精简DOM操作）
+            function move(index) {
+                index = index < 1 ? $items.length : (index > $items.length ? 1 : index);
+                currIndex = index;
+
+                $items.each(function(i) {
+                    const $item = $(this),
+                          $box = $item.find('.frame');
+                    if (i === (index - 1)) {
+                        $item.addClass('item--active');
+                        $box.css('transform', 'perspective(1200px)');
+                    } else {
+                        $item.removeClass('item--active');
+                        $box.css('transform', `perspective(1200px) rotateY(${i < (index - 1) ? 40 : -40}deg)`);
+                    }
+                });
+
+                $slider.css('transform', `translate3d(${(index * -width) + (width/2) + window.innerWidth/2}px,0,0)`);
+            }
+
+            // 7. 自动轮播定时器
+            function timer() {
+                clearInterval(interval);
+                interval = setInterval(() => { move(++currIndex); }, intervalTime);
+            }
+
+            // 8. 上一页/下一页函数
+            function prev() { move(--currIndex); timer(); }
+            function next() { move(++currIndex); timer(); }
+
+            // 执行初始化
+            init();
+        });
+    </script>
+</body>
+</html>

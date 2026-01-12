@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>music</title>
+    <link rel="stylesheet" href="../css/teach.css" />
+    <!-- 引入jQuery -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <!-- 导航区域 - 新增动画类名 -->
+    <header class="nav-header">
+        <a href="../index.html" title="主界面" target="_self" class="nav-link">
+            <img class="nav-img picture1" src="../image/1.jpg" alt="主界面">
+        </a>
+        <a href="teach.html" title="教学" target="_self" class="nav-link">
+            <img class="nav-img picture2" src="../image/3.png" alt="教学">
+        </a>
+        <a href="music.html" title="音乐" target="_blank" class="nav-link">
+            <img class="nav-img picture3" src="../image/4.png" alt="音乐">
+        </a>
+        <a href="bianqu.html" title="编曲" target="_blank" class="nav-link">
+            <img class="nav-img picture4" src="../image/5.png" alt="编曲">
+        </a>
+    </header>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <!-- 口诀文本框 - 新增动画类名 -->
+        <div class="text-box animate-item">
+            <h2>实用口诀（干货版）</h2>
+            <h3>大调音程：全全半全全全半</h3>
+            <h3>和声小调：自然小调升七音</h3>
+            <h3>三和弦堆法：隔三一五，再隔三得七</h3>
+            <h3>功能进行：T → S → D → T（最简洁终止式）</h3>
+            <h3>四部和声：不交叉、不平行五八度、重复根五省三</h3>
+        </div>
+        <!-- 滚动文本区域 - 确保右侧滚轮 -->
+        <div class="text2-box animate-item">
+            <div class="scroll-content">
+                 <p>音乐中最基础的 7 个音高，分别用字母 C、D、E、F、G、A、B 表示（对应简谱的 1、2、3、4、5、6、7），这 7 个音构成了 “自然音列”，是所有音调的基础。比如我们常说的 “C 调”，就是以 C 作为音阶的起点（主音）。</p>
+                            
+                            <h4>十二平均律</h4>
+                            <p>为了丰富音高变化，在 7 个基本音级之间，加入了 5 个变化音级（升音 #、降音 b），形成了 12 个音等距排列的体系，这就是十二平均律。例如：C 和 D 之间有 #C（升 C），F 和 G 之间有 #F（升 F），以此类推。我们日常的钢琴、吉他等乐器，都是按照十二平均律调音的。</p>
+                            
+                            <h4>二、音阶骨架：大调音阶（音乐的 “通用框架”）</h4>
+                            <p>音阶是按音高顺序排列的一组音，大调音阶是最常用、最明亮的音阶类型，它的音高间隔规律是固定的。</p>
+                            <p><strong>核心口诀：</strong>全全半 全 全全半</p>
+                            <p><strong>“全”</strong> 指全音（两个相邻音之间隔 1 个变化音级，比如 C→D、D→E）</p>
+                            <p><strong>“半”</strong> 指半音（两个相邻音之间没有变化音级，比如 E→F、B→C）</p>
+                            <p>以 C 大调音阶为例，音高顺序是：C → D → E → F → G → A → B → C</p>
+                            <p>对应的音程间隔：全、全、半、全、全、全、半，完美契合口诀。</p>
+                            <p>任何调的大调音阶，都可以用这个口诀推导，比如 G 大调音阶：G→A→B→C→D→E→#F→G。</p>
+                            
+                            <h4>三、情感色彩：小调音阶（音乐的 “情绪开关”）</h4>
+                            <p>小调音阶的色彩更柔和、忧郁，常见分为 3 种类型，其中和声小调是最常用的一种。</p>
+                            <p><strong>自然小调</strong></p>
+                            <p>口诀：全半全 全 半全全，和大调音阶是 “镜像关系”。</p>
+                            <p>举例：a 自然小调（主音为 A）：A→B→C→D→E→F→G→A。</p>
+                            <p><strong>和声小调（重点）</strong></p>
+                            <p>核心口诀：自然小调升七音。</p>
+                            <p>在自然小调的基础上，将第 7 个音升高半音，就能得到和声小调，色彩会变得更具张力。</p>
+                            <p>举例：a 和声小调：A→B→C→D→E→F→#G→A（升第七音 G 为 #G）。</p>
+                            <p><strong>旋律小调</strong></p>
+                            <p>上行时升高第 6、7 音，下行时还原，适合旋律的流畅过渡，入门阶段可先重点掌握和声小调。</p>
+                            
+                            <h4>四、关键概念：音程与度数（判断音高距离）</h4>
+                            <p>音程是指两个音之间的高低距离，用 “度数” 来衡量，这是理解音调关系的关键。</p>
+                            <p>度数计算：看两个音之间包含的音级数量（包括自身）。</p>
+                            <p>比如 C→E，包含 C、D、E 三个音级，叫 三度音程；</p>
+                            <p>C→G 包含 C、D、E、F、G 五个音级，叫 五度音程。</p>
+                            <p><strong>音程与音阶的关系</strong></p>
+                            <p>大调音阶里的 “全全半” 口诀，本质就是音程的组合：</p>
+                            <p>“全音” 对应 大二度（比如 C→D）；</p>
+                            <p>“半音” 对应 小二度（比如 E→F）。</p>
+                            
+                            <h4>五、入门实用小技巧</h4>
+                            <p>快速找调：确定主音后，用大 / 小调的音程口诀，就能推出整个音阶的音高。</p>
+                            <p>区分大小调：听感上，大调明亮开朗（比如《欢乐颂》），小调柔和忧伤（比如《莫斯科郊外的晚上》）。</p>
+                            <p>乐器辅助：用钢琴或吉他的键盘 / 品格，直观感受全音和半音的距离，比死记硬背更有效。</p>
+                        </div>
+                    </div>
+				
+
+    <script>
+        $(document).ready(function() {
+            // 1. 导航图片 hover 动画（保留）
+            $('.nav-img').hover(
+                function() {
+                    $(this).css({
+                        'transform': 'skew(-30deg) scale(1.1)',
+                        'opacity': '0.8',
+                        'transition': 'all 0.3s ease'
+                    });
+                },
+                function() {
+                    $(this).css({
+                        'transform': 'skew(-30deg) scale(1)',
+                        'opacity': '1',
+                        'transition': 'all 0.3s ease'
+                    });
+                }
+            );
+
+            // 2. 导航图片 依次飞入动画
+            $('.nav-img').each(function(index) {
+                $(this).css({
+                    'opacity': '0',
+                    'transform': 'skew(-30deg) translateX(-50px)',
+                    'transition': `all 0.5s ease ${index * 0.2}s`
+                });
+                setTimeout(() => {
+                    $(this).css({
+                        'opacity': '1',
+                        'transform': 'skew(-30deg) translateX(0)'
+                    });
+                }, 100);
+            });
+
+            // 3. 滚动触发 内容渐显动画
+            $(window).scroll(function() {
+                $('.animate-item').each(function() {
+                    // 元素顶部距离页面顶部的距离
+                    const itemTop = $(this).offset().top;
+                    // 窗口高度 + 滚动距离
+                    const scrollBottom = $(window).height() + $(window).scrollTop();
+                    // 当元素进入视野 80% 时触发动画
+                    if (itemTop < scrollBottom - 100) {
+                        $(this).addClass('show');
+                    }
+                });
+            });
+            // 页面加载时触发一次滚动事件，显示首屏内容
+            $(window).trigger('scroll');
+
+            // 4. 口诀复制功能（保留）
+            $('.text-box h3').click(function() {
+                const text = $(this).text();
+                const tempInput = $('<input>').val(text).appendTo('body').select();
+                document.execCommand('copy');
+                tempInput.remove();
+                alert('已复制：' + text);
+            });
+
+            // 5. 滚动内容 背景变化（保留）
+            $('.scroll-content').scroll(function() {
+                $(this).css('background-color', 'rgba(90, 95, 98, 0.3)');
+                clearTimeout($(this).data('scrollTimer'));
+                $(this).data('scrollTimer', setTimeout(() => {
+                    $(this).css('background-color', 'transparent');
+                }, 1000));
+            });
+        });
+    </script>
+</body>
+</html>

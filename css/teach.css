@@ -1,0 +1,180 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "幼圆", "Microsoft YaHei", sans-serif;
+    background-image: url(../image/伊.png);
+    background-repeat: no-repeat;
+    background-position: 200px 150px;
+    background-size: auto;
+    background-attachment: scroll; /* 改为scroll，背景随页面滚动（可选，不影响核心） */
+    min-height: 100vh;
+    padding-top: 0; /* 清空顶部内边距 */
+    /* 移除body的relative定位，恢复默认文档流 */
+}
+
+/* ========== 导航区域样式 ========== */
+.nav-header {
+    position: fixed; /* 改为固定定位，不随滚动移动 */
+    top: 0; /* 固定在页面顶部（可根据需求调整top值，比如top: 20px） */
+    left: 0; /* 左对齐，保留原有margin-left的效果 */
+    margin-left: 80px;
+    padding: 20px 0;
+    z-index: 999; /* 提高层级，避免被内容容器遮挡 */
+    /* 可选：加背景色，避免透明导致内容穿透 */
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+    display: inline-block;
+}
+
+.nav-img {
+    transform: skew(-30deg);
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.picture1 {
+    width: 300px;
+    height: 200px;
+    margin-top: 30px;
+}
+.picture2 {
+    position: absolute;
+    top: 50px;
+    left: 360px;
+    width: 100px;
+    height: 50px;
+}
+.picture3 {
+    position: absolute;
+    top: 120px;
+    left: 330px;
+    width: 100px;
+    height: 50px;
+}
+.picture4 {
+    position: absolute;
+    top: 200px;
+    left: 300px;
+    width: 100px;
+    height: 50px;
+}
+
+/* ========== 内容区域样式（核心修改） ========== */
+.content-container {
+    position: relative; /* 改回relative，回到正常文档流 */
+    width: 95%;
+    margin: 0 auto; /* 水平居中 */
+    min-height: calc(100vh - 100px); /* 调高最小高度，确保内容溢出触发外层滚动 */
+    top: 0;
+    transform: translateY(0);
+    /* 可选：给内容容器加顶部间距，避免和header贴太近 */
+    margin-top: 0;
+}
+
+/* 动画元素初始状态 */
+.animate-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+.animate-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 口诀文本框 */
+.text-box {
+    width: clamp(600px, 70%, 900px);
+    padding: 25px 30px;
+    margin: 0 0 30px auto;
+    background: rgba(116, 120, 122, 0.5);
+    border-radius: 20px;
+}
+.text-box h2 {
+    font-size: 30px;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+.text-box h3 {
+    font-size: 20px;
+    color: white;
+    font-weight: 700;
+    line-height: 1.8;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.text-box h3:hover {
+    color: #ffd700;
+}
+
+/* ========== 右侧滑动滚轮核心样式 ========== */
+.text2-box {
+    width: 100%;
+    max-height: 80vh; /* 调高最大高度，增加页面整体高度 */
+    padding: 25px 30px;
+    background: rgba(116, 120, 122, 0.5);
+    border-radius: 20px;
+    /* 关键：移除fixed/absolute，保留默认static，跟随文档流滚动 */
+    position: relative;
+}
+.scroll-content {
+    width: 100%;
+    height: 100%;
+    max-height: 75vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+
+/* ========== 右侧滚动条美化 ========== */
+.scroll-content::-webkit-scrollbar {
+    width: 8px;
+    position: absolute;
+    right: 0;
+}
+.scroll-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+.scroll-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+.scroll-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.7);
+}
+
+/* 滚动区域文本 */
+.scroll-content p {
+    font-size: 20px;
+    color: white;
+    font-weight: 700;
+    line-height: 2.2;
+    margin: 8px 0;
+}
+
+/* ========== 响应式适配 ========== */
+@media (max-width: 1200px) {
+    .nav-header {
+        margin-left: 20px;
+    }
+    .text-box {
+        margin: 0 auto 30px;
+        width: 90%;
+    }
+    .text2-box {
+        max-height: 70vh;
+    }
+}
